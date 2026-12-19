@@ -172,7 +172,7 @@ NB: "Daric" is the internal code name of the chip during development.
 - **VDD33_BCPAD** = 1.8V to 3.3V: I/O supplies for banks B and C. Provided through `VDDIO` balls.
 - **VDD33_[other]PAD** = 2.7 to 3.3V: I/O supplies for banks A and F. Tied internally to **VDD33**.
 - **VDD85(A,D)** = 0.7 to 0.9V (0.85V nom): Decoupling for internal LDO and external supply. Decouple with 0.1uF + 1.0uF capacitors in parallel.
-- **VDDAO** = internal LDO-supplied node. Can be stand-alone or tied to VDD85. If stand-alone, decouple with 1.0uF.
+- **VDDAO** = internal LDO-supplied node. Can be stand-alone, tied to VDD85, or powered by an external source. If stand-alone, leave NC. Loading this pin with external capacitance in stand-alone configuration can lead to abnormal chip operation.
 - **VDD2.5** = internal LDO-supplied 2.5V node. Decouple with 2.2uF.
 
 ### Power Supply Supervisor
