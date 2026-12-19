@@ -1,0 +1,454 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>MAILBOX - Coder&#x27;s guide to the Baochip 1x</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-ae938929.css">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="custom-3ac8fa5a.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-6cde3788.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-5f472ea2.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Coder&#x27;s guide to the Baochip 1x</h1>
+
+                    <div class="right-buttons">
+                        <a href="https://github.com/baochip/baochip-1x" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="mailbox"><a class="header" href="#mailbox">MAILBOX</a></h1>
+<h2 id="mailbox-an-inter-cpu-mailbox"><a class="header" href="#mailbox-an-inter-cpu-mailbox">Mailbox: An Inter-CPU Mailbox</a></h2>
+<p>The <em>Mailbox</em> is a bi-directional, inter-CPU mailbox for delivering messages between CPUs without requiring shared memory.</p>
+<p>A single message consists of a packet up to 1024 words long, where each word is 32 bits in length.</p>
+<p>Both CPUs are considered as “peers”; each can initiate a packet at-will.</p>
+<p>The bus signal layout is as follows:</p>
+<pre><code class="language-text">layout = [
+  # data going to the peer. `valid` indicates data is ready to be written;
+  # `ready` acknowledges the current write
+  ("w_dat", 32, DIR_M_TO_S),
+  ("w_valid", 1, DIR_M_TO_S),
+  ("w_ready", 1, DIR_S_TO_M),
+  # Interrupt signal to peer.
+  # A single pulse used to indicate when the full packet is in the FIFO.
+  ("w_done", 1, DIR_M_TO_S),
+  # data coming from the peer
+  ("r_dat", 32, DIR_S_TO_M),
+  ("r_valid", 1, DIR_S_TO_M),
+  ("r_ready", 1, DIR_M_TO_S),
+  # Interrupt signal from peer.
+  # A single pulse used to indicate when the full packet is in the FIFO.
+  ("r_done", 1, DIR_S_TO_M),
+  # Bi-directional sync signal. This can be used at any time to recover the protocol
+  # to a known state.
+  # The signal is cross-wired, e.g. `w_abort` on one peer connects to `r_abort` on
+  # the other. Either peer can assert `w_abort`, and it must stay asserted until
+  # `r_abort` is pulsed to acknowledge the abort.
+  # Asserting `w_abort` immediately clears the sender's FIFO, and blocks new data
+  # from being loaded until `r_abort` is asserted.
+  # In the case that both happen to simultaneously assert `w_abort`,
+  # the protocol completes in one cycle.
+  ("w_abort", 1, DIR_M_TO_S),
+  ("r_abort", 1, DIR_S_TO_M),
+]
+</code></pre>
+<h2 id="data-transfer-protocol"><a class="header" href="#data-transfer-protocol">Data Transfer Protocol</a></h2>
+<p>The protocol has two levels, one at a MAC level, and one at an APP level.</p>
+<p>The MAC level protocol controls synchronization of data transfer, and the transfer of single, fully-formed packets between the devices. The MAC protocol is implemented by this hardware block.</p>
+<p>The APP protocol is managed by the operating system, and can be considered advisory as just one of many ways to use this system to communicate between CPUs. However, it helps to ground the protocol in an APP framework as some details of the MAC impact the APP framework, especially around synchronization and conflict avoidance.</p>
+<p>Each peer has a channel to write data to the other peer, using 32 bits <em>dat</em>, one <em>valid</em> to indicate when data is available, and <em>ready</em> to indicate when the data has been latched by the corresponding peer’s hardware FIFO. Generally, <em>valid</em>/<em>ready</em> is managed exclusively by hardware state machines and the host CPUs are not aware of these signals; they mainly exist to avoid overflowing the FIFO in the case that one is pipelining multiple packets through the interface.</p>
+<p>There is an additional <em>done</em> signal which is asserted for exactly one cycle, and it indicates to the other peer that the sender has finished writing all the data for a given packet. The <em>done</em> signal is provided so that the corresponding peer does not need to busy-monitor the FIFO depth.</p>
+<p><img src="images/mailbox-data-transfer-protocol.png" alt="Mailbox data transfer protocol diagram"></p>
+<p>The above example shows a packet with a length of four words being transmitted. The first word takes an extra cycle to be acknowledged; the remaining three are immediately accepted. The <em>done</em> signal could come as early as simultaneously with the last <em>ready</em>, but in practice it comes a couple cycles later since it would be triggered by a write from the CPU to the <em>done</em> register.</p>
+<p>The data transfer protocol is symmetric across the peers.</p>
+<h2 id="abort-protocol"><a class="header" href="#abort-protocol">Abort Protocol</a></h2>
+<p>The abort protocol is used to recover the protocol to a known state: all FIFOs empty, and both hosts’ state machines in an idle state. This is accomplished by cross-wiring <em>w_abort</em> on the sending peer to <em>r_abort</em> on the corresponding peer. Either peer can assert <em>w_abort</em>, and it must stay asserted until <em>r_abort</em> is pulsed to acknowledge the abort condition. At the conclusion of the protocol, both FIFOs are empty and their protocol state machines are idle.</p>
+<p><img src="images/mailbox-abort-protocol-1.png" alt="Mailbox abort protocol diagram"></p>
+<p>In the diagram above, the initiating peer is the <em>w_</em> signal set, and the corresponding peer is the <em>r_</em> signal set. Here, the <em>w_</em> CPU issues a write operation by writing <em>1</em> to the <em>control</em> CSR’s <em>abort</em> bit. This results in <em>w_abort</em> being asserted and held, while simultaneously both the receive and send FIFOs being cleared and refusing to accept any further data. The assertion of <em>w_abort</em> is received by the corresponding peer, which triggers an interrupt (rendered as a single pulse <em>r_abort_int</em>; but the <em>pending</em> bit is sticky until cleared).</p>
+<p>The link stays in this state until the receiver’s main loop or IRQ handler runs and acknowledges the abort condition by writing to its <em>control</em> CSR <em>abort</em> bit. Note that the IRQ handler has to be written such that any in-progress operation is truly aborted. Thus, a peer’s FIFO interaction code should probably be written as follows:</p>
+<ul>
+<li>Main loop decides it needs to interact with the FIFO</li>
+<li>Disable abort response IRQ</li>
+<li>Interact with the FIFO</li>
+<li>Re-enable abort response IRQ; at which point an IRQ would fire triggering the abort response</li>
+<li>Inside the abort response IRQ, side-effect any state machine variables back to an initial state</li>
+<li>Resume main loop code, which should now check &amp; handle any residual clean-up from an abort</li>
+</ul>
+<p>At this point, both sides drop their <em>abort</em> signals, both state machines return to an <em>IDLE</em> state, and all FIFOs are empty. An <em>abort_done</em> interrupt is triggered for the initiator (one is not necessary for the responder, because it already has to acknowledge to the abort by asserting abort in response), but it may be masked and polled if the initiating CPU prefers to monitor the abort by polling.</p>
+<p>In order to make the case work where both peers attempt to initiate an abort at the same time, the initiator guarantees that on asserting <em>w_abort</em> it is immediately ready to act on an <em>r_abort</em> pulse. This means the hardware guarantees two things:</p>
+<ul>
+<li>All FIFOs are cleared by the request</li>
+<li>The incoming <em>abort</em> response line is prevented from generating an interrupt</li>
+</ul>
+<p><img src="images/mailbox-abort-protocol-2.png" alt="Mailbox abort protocol diagram (cycle-accurate variant)"></p>
+<p>Above is the rare edge case of a cycle-perfect simultaneous abort request. It “just works”, and both devices immediately transition from <em>REQ</em> -&gt; <em>IDLE</em>, without either going through <em>ACK</em>.</p>
+<p><img src="images/mailbox-abort-protocol-3.png" alt="Mailbox abort protocol diagram (peer race variant)"></p>
+<p>Above is the more common edge case where one peer has initiated an abort, and the other is preparing to initiate at the same time, but is perhaps a cycle or two later. In this case, the late peer would have an interrupt initiated simultaneously with an abort initiation, which would result in the <em>HANDLER</em> code running, in this case, the <strong>abort initiator</strong> handler code (not the <strong>abort done</strong> handler).</p>
+<p>A naive implementation would re-issue the <em>abort</em> bit, triggering the first peer to respond, and the two could ping-pong back and forth in an infinite cycle.</p>
+<p>In order to break the cycle, an additional “abort acknowledged” (<em>abort_ack</em>) signal is provided, which is set in the case that the respective peer is responding to a request (thus, it would be set for both peers in the above case of the “perfectly aligned” abort request; but more typically it is cleared by the first initiator, and set for the later initiator). The abort handler thus shall always check the <em>abort_ack</em> signal, and in the case that it is set, it will not re-acknowledge a previously acknowledged abort, and avoiding an abort storm.</p>
+<h2 id="application-protocol"><a class="header" href="#application-protocol">Application Protocol</a></h2>
+<p>The application protocol wraps a packet format around each packet. The general format of a packet is as follows:</p>
+<ul>
+<li>Word 0
+<ul>
+<li>Bit 31 - set if a response; cleared if initiating</li>
+<li>Bit 30:16 - sequence number</li>
+<li>Bit 15:10 - tag</li>
+<li>Bit 9:0 - length in words of the packet, excluding word 0</li>
+</ul>
+</li>
+</ul>
+<p>The sequence number allows responses to occur out of order with respect to requests.</p>
+<p>The tag encodes the operation intended by the packet. Within the tag, further meaning may be ascribed to later fields in the packet. As an example, a <em>tag</em> of 0 could indicate an RPC, and in this case <em>word 1</em> would encode the desired system call, and then the subsequent words would encode arguments to that system call. After processing the data, the response to this system call would be returned to the corresponding peer, using the same <em>tag</em> and <em>sequence number</em>, but with the <em>response</em> bit set.</p>
+<p>Further definition of the protocol would extend from here, for example, a <em>send</em> of data could use a tag of <em>1</em>, and the response would be with the same tag and sequence number to acknowledge that the sent data was accepted, with the length field specifying the number of words that were accepted.</p>
+<h2 id="register-listing-for-mailbox"><a class="header" href="#register-listing-for-mailbox">Register Listing for MAILBOX</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>Register</strong></th><th><strong>Address</strong></th></tr>
+</thead>
+<tbody>
+<tr><td><a href="https://ci.betrusted.io/cramium-cpu/mailbox.html#mailbox-wdata">MAILBOX_WDATA</a></td><td><a href="https://ci.betrusted.io/cramium-cpu/mailbox.html#mailbox-wdata">0xe0018000</a></td></tr>
+<tr><td><a href="https://ci.betrusted.io/cramium-cpu/mailbox.html#mailbox-rdata">MAILBOX_RDATA</a></td><td><a href="https://ci.betrusted.io/cramium-cpu/mailbox.html#mailbox-rdata">0xe0018004</a></td></tr>
+<tr><td><a href="https://ci.betrusted.io/cramium-cpu/mailbox.html#mailbox-ev-status">MAILBOX_EV_STATUS</a></td><td><a href="https://ci.betrusted.io/cramium-cpu/mailbox.html#mailbox-ev-status">0xe0018008</a></td></tr>
+<tr><td><a href="https://ci.betrusted.io/cramium-cpu/mailbox.html#mailbox-ev-pending">MAILBOX_EV_PENDING</a></td><td><a href="https://ci.betrusted.io/cramium-cpu/mailbox.html#mailbox-ev-pending">0xe001800c</a></td></tr>
+<tr><td><a href="https://ci.betrusted.io/cramium-cpu/mailbox.html#mailbox-ev-enable">MAILBOX_EV_ENABLE</a></td><td><a href="https://ci.betrusted.io/cramium-cpu/mailbox.html#mailbox-ev-enable">0xe0018010</a></td></tr>
+<tr><td><a href="https://ci.betrusted.io/cramium-cpu/mailbox.html#mailbox-status">MAILBOX_STATUS</a></td><td><a href="https://ci.betrusted.io/cramium-cpu/mailbox.html#mailbox-status">0xe0018014</a></td></tr>
+<tr><td><a href="https://ci.betrusted.io/cramium-cpu/mailbox.html#mailbox-control">MAILBOX_CONTROL</a></td><td><a href="https://ci.betrusted.io/cramium-cpu/mailbox.html#mailbox-control">0xe0018018</a></td></tr>
+<tr><td><a href="https://ci.betrusted.io/cramium-cpu/mailbox.html#mailbox-done">MAILBOX_DONE</a></td><td><a href="https://ci.betrusted.io/cramium-cpu/mailbox.html#mailbox-done">0xe001801c</a></td></tr>
+<tr><td><a href="https://ci.betrusted.io/cramium-cpu/mailbox.html#mailbox-loopback">MAILBOX_LOOPBACK</a></td><td><a href="https://ci.betrusted.io/cramium-cpu/mailbox.html#mailbox-loopback">0xe0018020</a></td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="mailbox_wdata"><a class="header" href="#mailbox_wdata">MAILBOX_WDATA</a></h3>
+<p><em>Address: 0xe0018000 + 0x0 = 0xe0018000</em></p>
+<p>Write data to outgoing FIFO.</p>
+<img src="images/mailbox-image-01-mailbox-wdata.png" alt="MAILBOX_WDATA register layout" class="register-layout">
+<h3 id="mailbox_rdata"><a class="header" href="#mailbox_rdata">MAILBOX_RDATA</a></h3>
+<p><em>Address: 0xe0018000 + 0x4 = 0xe0018004</em></p>
+<p>Read data from incoming FIFO.</p>
+<img src="images/mailbox-image-02-mailbox-rdata.png" alt="MAILBOX_RDATA register layout" class="register-layout">
+<h3 id="mailbox_ev_status"><a class="header" href="#mailbox_ev_status">MAILBOX_EV_STATUS</a></h3>
+<p><em>Address: 0xe0018000 + 0x8 = 0xe0018008</em></p>
+<p>Triggers if either <em>tx_err</em> or <em>rx_err</em> are asserted</p>
+<img src="images/mailbox-image-03-mailbox-ev-status.png" alt="MAILBOX_EV_STATUS register layout" class="register-layout">
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>Field</strong></th><th><strong>Name</strong></th><th><strong>Description</strong></th></tr>
+</thead>
+<tbody>
+<tr><td>[0]</td><td>AVAILABLE</td><td>Level of the available event</td></tr>
+<tr><td>[1]</td><td>ABORT_INIT</td><td>Level of the abort_init event</td></tr>
+<tr><td>[2]</td><td>ABORT_DONE</td><td>Level of the abort_done event</td></tr>
+<tr><td>[3]</td><td>ERROR</td><td>Level of the error event</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="mailbox_ev_pending"><a class="header" href="#mailbox_ev_pending">MAILBOX_EV_PENDING</a></h3>
+<p><em>Address: 0xe0018000 + 0xc = 0xe001800c</em></p>
+<p>Triggers if either <em>tx_err</em> or <em>rx_err</em> are asserted</p>
+<img src="images/mailbox-image-04-mailbox-ev-pending.png" alt="MAILBOX_EV_PENDING register layout" class="register-layout">
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>Field</strong></th><th><strong>Name</strong></th><th><strong>Description</strong></th></tr>
+</thead>
+<tbody>
+<tr><td>[0]</td><td>AVAILABLE</td><td>Triggers when the <em>done</em> signal was asserted by the corresponding peer</td></tr>
+<tr><td>[1]</td><td>ABORT_INIT</td><td>Triggers when abort is asserted by the peer, and there is currently no abort in progress</td></tr>
+<tr><td>[2]</td><td>ABORT_DONE</td><td>Triggers when a previously initiated abort is acknowledged by peer</td></tr>
+<tr><td>[3]</td><td>ERROR</td><td>Triggers if either <em>tx_err</em> or <em>rx_err</em> are asserted</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="mailbox_ev_enable"><a class="header" href="#mailbox_ev_enable">MAILBOX_EV_ENABLE</a></h3>
+<p><em>Address: 0xe0018000 + 0x10 = 0xe0018010</em></p>
+<p>Triggers if either <em>tx_err</em> or <em>rx_err</em> are asserted</p>
+<img src="images/mailbox-image-05-mailbox-ev-enable.png" alt="MAILBOX_EV_ENABLE register layout" class="register-layout">
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>Field</strong></th><th><strong>Name</strong></th><th><strong>Description</strong></th></tr>
+</thead>
+<tbody>
+<tr><td>[0]</td><td>AVAILABLE</td><td>Write a 1 to enable the available Event</td></tr>
+<tr><td>[1]</td><td>ABORT_INIT</td><td>Write a 1 to enable the abort_init Event</td></tr>
+<tr><td>[2]</td><td>ABORT_DONE</td><td>Write a 1 to enable the abort_done Event</td></tr>
+<tr><td>[3]</td><td>ERROR</td><td>Write a 1 to enable the error Event</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="mailbox_status"><a class="header" href="#mailbox_status">MAILBOX_STATUS</a></h3>
+<p><em>Address: 0xe0018000 + 0x14 = 0xe0018014</em></p>
+<img src="images/mailbox-image-06-mailbox-status.png" alt="MAILBOX_STATUS register layout" class="register-layout">
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>Field</strong></th><th><strong>Name</strong></th><th><strong>Description</strong></th></tr>
+</thead>
+<tbody>
+<tr><td>[10:0]</td><td>RX_WORDS</td><td>Number of words available to read</td></tr>
+<tr><td>[21:11]</td><td>TX_WORDS</td><td>Number of words pending in write FIFO. Free space is 1024 - <em>tx_avail</em></td></tr>
+<tr><td>[22]</td><td>ABORT_IN_PROGRESS</td><td>This bit is set if an <em>aborting</em> event was initiated and is still in progress.</td></tr>
+<tr><td>[23]</td><td>ABORT_ACK</td><td>This bit is set by the peer that acknowledged the incoming abort (the later of the two, in case of an imperfect race condition). The abort response handler should check this bit; if it is set, no new acknowledgement shall be issued. The bit is cleared when an initiator initiates a new abort. The initiator shall also ignore the state of this bit if it is intending to initiate a new abort cycle.</td></tr>
+<tr><td>[24]</td><td>TX_ERR</td><td>Set if the write FIFO overflowed because we wrote too much data. Cleared on register read.</td></tr>
+<tr><td>[25]</td><td>RX_ERR</td><td>Set if read FIFO underflowed because we read too much data. Cleared on register read.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="mailbox_control"><a class="header" href="#mailbox_control">MAILBOX_CONTROL</a></h3>
+<p><em>Address: 0xe0018000 + 0x18 = 0xe0018018</em></p>
+<img src="images/mailbox-image-07-mailbox-control.png" alt="MAILBOX_CONTROL register layout" class="register-layout">
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>Field</strong></th><th><strong>Name</strong></th><th><strong>Description</strong></th></tr>
+</thead>
+<tbody>
+<tr><td>[0]</td><td>ABORT</td><td>Write <em>1</em> to this field to both initiate and acknowledge an abort. Empties both FIFOs, asserts <em>aborting</em>, and prevents an interrupt from being generated by an incoming abort request. New reads &amp; writes are ignored until <em>aborted</em> is asserted from the peer.<br>Writing a 1 to this bit triggers the function.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="mailbox_done"><a class="header" href="#mailbox_done">MAILBOX_DONE</a></h3>
+<p><em>Address: 0xe0018000 + 0x1c = 0xe001801c</em></p>
+<img src="images/mailbox-image-08-mailbox-done.png" alt="MAILBOX_DONE register layout" class="register-layout">
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>Field</strong></th><th><strong>Name</strong></th><th><strong>Description</strong></th></tr>
+</thead>
+<tbody>
+<tr><td>[0]</td><td>DONE</td><td>Writing a <em>1</em> to this field indicates to the corresponding peer that a full packet is done loading. There is no need to clear this register after writing.<br>Writing a 1 to this bit triggers the function.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="mailbox_loopback"><a class="header" href="#mailbox_loopback">MAILBOX_LOOPBACK</a></h3>
+<p><em>Address: 0xe0018000 + 0x20 = 0xe0018020</em></p>
+<img src="images/mailbox-image-09-mailbox-loopback.png" alt="MAILBOX_LOOPBACK register layout" class="register-layout">
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>Field</strong></th><th><strong>Name</strong></th><th><strong>Description</strong></th></tr>
+</thead>
+<tbody>
+<tr><td>[0]</td><td>LOOPBACK</td><td>Writing a <em>1</em> to this field indicates that the mailbox should loopback to the local client. <em>0</em> connects it to the external core.</td></tr>
+</tbody>
+</table>
+</div>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="mdma.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="mb-client.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="mdma.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="mb-client.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="src/pdf-print-guard-d5cacdf7.js"></script>
+
+
+
+    </div>
+    </body>
+</html>
