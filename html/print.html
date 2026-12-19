@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-0b7bcabc.js";
+            window.path_to_searchindex_js = "searchindex-d334b0a4.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-a442e338.js"></script>
@@ -180,46 +180,52 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
-<p>The Baochip-1x is an SoC with enhanced open source and security features. Fabricated
+<p>The Baochip-1x is a System on Chip (SoC) with enhanced open source and high-assurance features. Fabricated
 in TSMC22ULL, it has a 350MHz Vexriscv RV32-IMAC CPU with Sv39 (virtual memory) support,
 along with 2MiB of integrated SRAM and 4MiB of integrated RRAM. RRAM is non-volatile
 memory analogous to FLASH.</p>
-<p>The full part number is BAO1X2S4F-WA, but the part is referred to as the “Baochip-1x”
-or the “bao1x” interchangeably.</p>
-<p>This book is a work in progress.</p>
-<p>Please join the <a href="https://discord.gg/YTCTZBTPNa">Discord</a> to request sections, or open a pull request to make edits and contributions. See <a href="#chip-source-code-rtl">RTL</a> for where to find the source code for the chip.</p>
+<p><img src="images/soc-top-diagram.png" alt="SoC block diagram"></p>
+<h2 id="developer-resources"><a class="header" href="#developer-resources">Developer Resources</a></h2>
+<p>Support can be obtained via the Baochip <a href="https://discord.gg/YTCTZBTPNa">Discord</a>. Pull requests are welcome to this repo for edits and improvements to documentation. See <a href="#chip-source-code-rtl">RTL</a> for where to find the source code for the chip.</p>
+<p><a href="https://github.com/betrusted-io/xous-core">Xous</a> is the Baochip-supported BSP for the Baochip-1x. It is a pure-Rust message passing operating system featuring virtual memory.</p>
+<p>A <a href="https://github.com/ArmstrongSubero/dabao-sdk">C SDK for Baochip-1x</a> is also available. It provides headers, libraries, a build system, peripheral drivers, and examples for bare-metal development on the Dabao evaluation board.</p>
 <p>The <a href="https://github.com/crossbar-inc/daric-sdk">“Daric SDK”</a> may also be of interest. Daric is the sister chip of the Baochip-1x. It is the exact same silicon chip, but it has the ARM cores activated instead of the RISC-V ones.
 Most of the drivers and concepts apply across the two chips. This SDK is C-based, on top of ThreadX.</p>
-<p>A <a href="https://github.com/ArmstrongSubero/dabao-sdk">C SDK for Baochip-1x</a> is also available. It provides headers, libraries, a build system, peripheral drivers, and examples for bare-metal development on the Dabao evaluation board.</p>
-<p><img src="images/soc-top-diagram.png" alt="SoC block diagram"></p>
-<h2 id="potential-topics"><a class="header" href="#potential-topics">Potential Topics</a></h2>
-<p>Below is a list of potential topics for supplemental documentation. Note that many of the sections already have sample code in <a href="https://github.com/betrusted-io/xous-core/">xous-core</a>, and all the sections already have automatically-extracted documentation (<a href="https://ci.betrusted.io/bao1x/">Peripherals</a>, <a href="https://ci.betrusted.io/bao1x-cpu/">CPU</a>) with embedded links to the chip source code.</p>
+<h2 id="register-source-code-documentation"><a class="header" href="#register-source-code-documentation">Register-Source Code Documentation</a></h2>
+<p>Automatically generated documentation that links registers to lines of source code can be found at the following links:</p>
 <ul>
-<li>UDMA
-<ul>
-<li>UART</li>
-<li>SPIM</li>
-<li>I2C</li>
-<li>SDIO</li>
-<li>Camera</li>
+<li><a href="https://ci.betrusted.io/bao1x/">Peripherals</a></li>
+<li><a href="https://ci.betrusted.io/bao1x-cpu/">CPU</a></li>
 </ul>
-</li>
-<li>Cryptoprocessors
+<p>These are recommended as primary sources of documentation. The register documentation within this book are derived from this ground truth to meet the demand for a “conventional” databook-style document.</p>
+<h2 id="ordering-information"><a class="header" href="#ordering-information">Ordering Information</a></h2>
+<p><img src="images/pn-decoder.png" alt="Part number decoder"></p>
+<p>Reels come in either 250 or 2,500 pieces.</p>
+<p>Revision table:</p>
 <ul>
-<li>SCERAM</li>
-<li>Global setup</li>
-<li>SDMA</li>
-<li>Hash processor</li>
-<li>PKE</li>
-<li>AES</li>
-<li>RNG</li>
-<li>ALU</li>
+<li>-ES: A0 die, RDL1, custom firmware (engineering sample)</li>
+<li>-WA: A0 die, RDL1, fw release 1</li>
+<li>-WB: A1 die, RDL1, fw release 1</li>
+<li>-TA: A0 die, RDL2, fw release 2</li>
+<li>-WD: A1 die, RDL2, fw release 2 (production qualified release)</li>
 </ul>
+<h3 id="distribution-information"><a class="header" href="#distribution-information">Distribution Information</a></h3>
+<ul>
+<li>
+<p><a href="https://www.mouser.com/en/ProductDetail/Baochip/BAOCHIP-DABAO-V3?qs=KLj0QfLrw0FWIsUMbUUs%252Bg%3D%3D">Mouser Dabao EVB</a></p>
 </li>
-<li>Interrupts/events</li>
-<li>CPU</li>
-<li>SRAM</li>
-<li>DUART</li>
+<li>
+<p><a href="https://www.digikey.com/en/products/detail/baochip/BAO1X2S4F-WD-2500/30820722">Digikey BAO1X2S4F-WD(2500)</a></p>
+</li>
+<li>
+<p><a href="https://www.digikey.com/en/products/detail/baochip/BAO1X2S4F-WD-250/30820713">Digikey BAO1X2S4F-WD(250)</a></p>
+</li>
+<li>
+<p><a href="https://www.digikey.com/en/products/detail/baochip/BAOCHIP-DABAO-V3/30820745">Digikey Dabao EVB</a></p>
+</li>
+<li>
+<p>WA version of chip on Digikey will be discontinued once sold out, as it is solely for early access to developers before production silicon is qualified.</p>
+</li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="chip-source-code-rtl"><a class="header" href="#chip-source-code-rtl">Chip Source Code: RTL</a></h1>
