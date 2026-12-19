@@ -16,13 +16,54 @@
 ---
 ## Detailed Chapters
 
+### CPU & Core Functions
+- [RISC-V](riscv.md)
+- [RESETVALUE](resetvalue.md)
 - [BIO I/O co-processor](ch02-00-bio-overview.md)
 - [IO Configuration](ch03-00-io-configuration.md)
-- [ADC](ch04-00-adc.md)
-- [USB](ch05-00-usb.md)
+- [RRAM](rram.md)
+- [SRAM](sram.md)
+---
+### System config & power management
+- [System Control](system-control.md)
 - [Clocks](clock-generation.md)
 - [PMU](pmu.md)
-- [System Control](system-control.md)
-- [RRAM](rram.md)
+- [SUSRES](susres.md)
+---
+### Timers
+- [D11CTIME](d11ctime.md)
+- [TIMER0](timer0.md)
+- [TICKTIMER](ticktimer.md)
 - [PWM](pwm.md)
+---
+### Stand-Alone Peripherals & Data Movement
+- [ADC](ch04-00-adc.md)
+- [USB](ch05-00-usb.md)
+- [MDMA](mdma.md)
+- [MAILBOX](mailbox.md)
+- [MB_CLIENT](mb-client.md)
+---
+### Security & Assurance
+- [COREUSER](coreuser.md)
+- [Cryptographic Processor](cryptographic-processor.md)
 - [Safety Sensors](safety.md)
+---
+### UDMA Subsystem
+- [uDMA](udma.md)
+- [UART](uart.md)
+- [SPIM](spim.md)
+- [I2C](i2c.md)
+- [SPIS](spis.md)
+- [SDIO](sdio.md)
+- [I2S](i2s.md)
+- [CAMIF](camif.md)
+---
+### IRQ Array
+- [IRQARRAY](irqarray.md)
+---
+### Debug Facilities
+- [DUART](duart.md)
+- [CSRTEST](csrtest.md)
+---
+### Appendices
+- [Abbreviation Table](abbreviation-table.md)

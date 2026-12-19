@@ -1,4 +1,4 @@
-# Introduction
+# The Baochip-1x Reference Manual
 
 The Baochip-1x is a System on Chip (SoC) with enhanced open source and high-assurance features. Fabricated
 in TSMC22ULL, it has a 350MHz Vexriscv RV32-IMAC CPU with Sv39 (virtual memory) support,
@@ -50,3 +50,7 @@ Revision table:
 - [Digikey BAO1X2S4F-WD(250)](https://www.digikey.com/en/products/detail/baochip/BAO1X2S4F-WD-250/30820713)
 - [Digikey Dabao EVB](https://www.digikey.com/en/products/detail/baochip/BAOCHIP-DABAO-V3/30820745)
 - WA version of chip on Digikey will be discontinued once sold out, as it is solely for early access to developers before production silicon is qualified.
+
+### Copyright Information
+
+This manual is shared under a Creative Commons BY-4.0 International license. Please attribute to "Baochip, Inc." and cite the URL https://baochip.github.io/baochip-1x/.
