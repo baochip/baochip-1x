@@ -10,6 +10,8 @@ additional-js = ["src/pdf-print-guard.js"]
 git-repository-url = "https://github.com/baochip/baochip-1x"
 
 [output.pdf]
+# Wrapper around mdbook-pdf: renames its hardcoded output.pdf -> baochip-1x.pdf.
+command = "./pdf-render.sh"
 # CI runners don't install mdbook-pdf; skip the backend there instead of failing.
 optional = true
 # browser-binary-path = ""  # leave unset: auto-discovers from $CHROME or PATH
