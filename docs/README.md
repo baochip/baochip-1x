@@ -17,10 +17,17 @@ $ cargo install mdbook --vers v0.4.14
 
 ## Building
 
-To build the book, type:
+To build the book on Linux, type:
 
 ```bash
 $ mdbook build
+```
+
+On Windows, type:
+
+```powershell
+$env:MDBOOK_OUTPUT__PDF__COMMAND = "powershell -NoProfile -ExecutionPolicy Bypass -File ../../pdf-render.ps1"
+mdbook build
 ```
 
 The output will be in the `book` subdirectory. To check it out, open it in
