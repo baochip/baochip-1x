@@ -1,3 +1,34 @@
 :root {
     --content-max-width: 90%;
 }
+
+/* Keep wide tables (register maps) inside the printed page: shrink table
+   text and cell padding, and let long tokens break. Applies to print only,
+   including mdbook-pdf's print.html; web rendering unchanged. */
+@media print {
+    .table-wrapper {
+        overflow: visible;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    table th,
+    table td {
+        padding: 2px 6px;
+        font-size: 8pt;
+        line-height: 1.3;
+        overflow-wrap: break-word;
+    }
+    /* repeat the header row when a table splits across pages */
+    table thead {
+        display: table-header-group;
+    }
+    /* Register bitfield diagrams are embedded at their natural pixel size,
+       which is roughly twice the docx-intended width; scale them down so
+       they do not dwarf the body text in print. (Class is set on images
+       converted from the Daric datasheet; see docs/src/*.md.) */
+    img.register-layout {
+        width: 50%;
+    }
+}
