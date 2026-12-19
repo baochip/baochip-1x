@@ -71,7 +71,12 @@ jobs:
         curl -sSLo linkcheck.sh \
           https://raw.githubusercontent.com/rust-lang/rust/master/src/tools/linkchecker/linkcheck.sh
         # Cannot use --all here because of the generated redirect pages aren't available.
-        rm -f book/print.html
+        # linkcheck.sh runs `mdbook build` itself; disable the print page for that build
+        # because mdbook 0.5's print.html has anchor-only TOC links that linkchecker
+        # flags as broken. Skip the pdf renderer too (it needs print.html); the real
+        # PDF was already generated in the build step above.
+        MDBOOK_OUTPUT__HTML__PRINT__ENABLE=false \
+        MDBOOK_OUTPUT__PDF__COMMAND=/bin/true \
         sh linkcheck.sh book
 
     - name: Stage PDF for deployment
