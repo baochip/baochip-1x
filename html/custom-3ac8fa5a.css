@@ -24,4 +24,11 @@
     table thead {
         display: table-header-group;
     }
+    /* Register bitfield diagrams are embedded at their natural pixel size,
+       which is roughly twice the docx-intended width; scale them down so
+       they do not dwarf the body text in print. (Class is set on images
+       converted from the Daric datasheet; see docs/src/*.md.) */
+    img.register-layout {
+        width: 50%;
+    }
 }
