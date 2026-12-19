@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-d334b0a4.js";
+            window.path_to_searchindex_js = "searchindex-620435d6.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-a442e338.js"></script>
@@ -345,7 +345,7 @@ H9	PC2_S2DI
 <li><strong>VDD33_BCPAD</strong> = 1.8V to 3.3V: I/O supplies for banks B and C. Provided through <code>VDDIO</code> balls.</li>
 <li><strong>VDD33_[other]PAD</strong> = 2.7 to 3.3V: I/O supplies for banks A and F. Tied internally to <strong>VDD33</strong>.</li>
 <li><strong>VDD85(A,D)</strong> = 0.7 to 0.9V (0.85V nom): Decoupling for internal LDO and external supply. Decouple with 0.1uF + 1.0uF capacitors in parallel.</li>
-<li><strong>VDDAO</strong> = internal LDO-supplied node. Can be stand-alone or tied to VDD85. If stand-alone, decouple with 1.0uF.</li>
+<li><strong>VDDAO</strong> = internal LDO-supplied node. Can be stand-alone, tied to VDD85, or powered by an external source. If stand-alone, leave NC. Loading this pin with external capacitance in stand-alone configuration can lead to abnormal chip operation.</li>
 <li><strong>VDD2.5</strong> = internal LDO-supplied 2.5V node. Decouple with 2.2uF.</li>
 </ul>
 <h3 id="power-supply-supervisor"><a class="header" href="#power-supply-supervisor">Power Supply Supervisor</a></h3>
