@@ -32,3 +32,21 @@
         width: 50%;
     }
 }
+
+/* Sidebar group headings: SUMMARY.md part-titles (# headings) render as
+   li.part-title entries. Style them so the grouping is obvious instead of
+   relying on the bare hairline (.spacer) dividers. */
+.chapter li.part-title {
+    margin: 18px 0 4px;
+    font-size: 0.8em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+/* Keep the divider hairline as a subtle cue directly above each group. */
+.chapter li.spacer {
+    height: 1px;
+    opacity: 0.6;
+    margin: 8px 0 0;
+}
