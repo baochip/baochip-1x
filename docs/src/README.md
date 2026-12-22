@@ -1,7 +1,7 @@
 # The Baochip-1x Reference Manual
 
 The Baochip-1x is a System on Chip (SoC) with enhanced open source and high-assurance features. Fabricated
-in TSMC22ULL, it has a 350MHz Vexriscv RV32-IMAC CPU with Sv39 (virtual memory) support,
+in TSMC22ULL, it has a 350MHz Vexriscv RV32-IMAC CPU with Sv32 (virtual memory) support,
 along with 2MiB of integrated SRAM and 4MiB of integrated RRAM. RRAM is non-volatile
 memory analogous to FLASH.
 
