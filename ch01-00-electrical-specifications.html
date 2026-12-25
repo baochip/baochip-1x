@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-240bc49c.js";
+            window.path_to_searchindex_js = "searchindex-2b524f7a.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-d3881310.js"></script>
@@ -182,6 +182,9 @@
 <li><a href="https://github.com/baochip/dabao/">Dabao reference design</a> - a minimal, 2-layer reference design</li>
 <li>The authoritative pinout for the Baochip-1x is contained in <a href="other/baochip1x-pinout.ods">this spreadsheet</a>. The spreadsheet’s contents supersede any inconsistencies in the HTML version.</li>
 </ul>
+<h2 id="usb-integration-notice"><a class="header" href="#usb-integration-notice">USB Integration Notice</a></h2>
+<p>Please note that USB high speed requires special attention to electrical layout. Signal integrity must be preserved using 90-ohm differential pairs with strict length matching between the pairs.</p>
+<p>Board designs without matched traces or a controlled impedance stack can force the USB controller into full speed only operation by using the serial port on PB13/PB14 configured at 1000000-N-8-1 to issue the following command at the <code>boot1</code> prompt: <code>usb_speed full</code>. This reduces the speed of the interface from 480Mbps to 12Mbps, greatly reducing the signal integrity requirements of the circuit board. The setting is non-volatile and is retained until modified with a subsequent <code>usb_speed high</code> command.</p>
 <h2 id="pinout"><a class="header" href="#pinout">Pinout</a></h2>
 <h3 id="ball-list"><a class="header" href="#ball-list">Ball List</a></h3>
 <pre><code class="language-text ignore">Ball Net Name
