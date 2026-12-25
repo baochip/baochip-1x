@@ -7,6 +7,12 @@
 - [Dabao reference design](https://github.com/baochip/dabao/) - a minimal, 2-layer reference design
 - The authoritative pinout for the Baochip-1x is contained in [this spreadsheet](other/baochip1x-pinout.ods). The spreadsheet's contents supersede any inconsistencies in the HTML version.
 
+## USB Integration Notice
+
+Please note that USB high speed requires special attention to electrical layout. Signal integrity must be preserved using 90-ohm differential pairs with strict length matching between the pairs.
+
+Board designs without matched traces or a controlled impedance stack can force the USB controller into full speed only operation by using the serial port on PB13/PB14 configured at 1000000-N-8-1 to issue the following command at the `boot1` prompt: `usb_speed full`. This reduces the speed of the interface from 480Mbps to 12Mbps, greatly reducing the signal integrity requirements of the circuit board. The setting is non-volatile and is retained until modified with a subsequent `usb_speed high` command.
+
 ## Pinout
 
 ### Ball List
