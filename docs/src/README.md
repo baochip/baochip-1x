@@ -28,6 +28,10 @@ Automatically generated documentation that links registers to lines of source co
 
 These are recommended as primary sources of documentation. The register documentation within this book are derived from this ground truth to meet the demand for a "conventional" databook-style document.
 
+## Errata
+
+Please refer to [BLEP](https://github.com/baochip/baochip-1x/tree/main/blep) for a log of errata.
+
 ## Ordering Information
 
 ![Part number decoder](./images/pn-decoder.png)
