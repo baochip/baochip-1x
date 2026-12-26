@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-b05d7171.js";
+            window.path_to_searchindex_js = "searchindex-765dcf30.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-d3881310.js"></script>
@@ -476,7 +476,7 @@
 <p>The actual mapping of the coreuser LUT is set up by the bootloader and sealed with a one-way lock after exiting the boot stage. The default configuration can be found in the Xous code base. In short, all <code>M||ASID</code> mappings are set to a “least trusted” user mapping, except for the combination of fw1 + user mode. (User mode as opposed to machine/supervisor mode — in other words, only a particular user-mode process can access the key slots; even the kernel, in machine/supervisor mode, cannot see them.) That combination maps to PID 3, where the keystore process is mapped on boot in Xous. Because the one-way door is sealed on exit from the bootloader, modifying this table requires a custom bootloader.</p>
 <p>The SDMA master uses a similar method, supplying the <code>sce_user</code> ID to the ReRAM controller to identify the user performing the access through SDMA.</p>
 <p>Access control covers code execution, data read, and data write operations, with different restrictions depending on the target operation.</p>
-<p>All access control functions can be enabled independently via the <code>RRCCR</code> register. If an error occurs, an interrupt is generated and the corresponding flag bit is set in <code>RRCFR</code>. If the NMI function is enabled (<code>RRCCR[15]</code>), the error flag generates both an NMI and a normal interrupt. See <a href="#rrc-registers">RRC Registers</a> for details.</p>
+<p>On A0 die, all access control functions can be enabled independently via the <code>RRCCR</code> register. If an error occurs, an interrupt is generated and the corresponding flag bit is set in <code>RRCFR</code>. If the NMI function is enabled (<code>RRCCR[15]</code>), the error flag generates both an NMI and a normal interrupt. See <a href="#rrc-registers">RRC Registers</a> for details. See BLEP-004 for updates to this register’s behavior in A1 steppings and beyond.</p>
 <h3 id="memory-size-configuration"><a class="header" href="#memory-size-configuration">Memory Size Configuration</a></h3>
 <p>The ReRAM memory region configuration is located in IFR at <code>0x6040_00C0</code>. The bit definitions are as follows.</p>
 <p><strong>ReRAM array size settings</strong></p>
