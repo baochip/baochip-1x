@@ -279,7 +279,7 @@ The SDMA master uses a similar method, supplying the `sce_user` ID to the ReRAM 
 
 Access control covers code execution, data read, and data write operations, with different restrictions depending on the target operation.
 
-All access control functions can be enabled independently via the `RRCCR` register. If an error occurs, an interrupt is generated and the corresponding flag bit is set in `RRCFR`. If the NMI function is enabled (`RRCCR[15]`), the error flag generates both an NMI and a normal interrupt. See [RRC Registers](#rrc-registers) for details.
+On A0 die, all access control functions can be enabled independently via the `RRCCR` register. If an error occurs, an interrupt is generated and the corresponding flag bit is set in `RRCFR`. If the NMI function is enabled (`RRCCR[15]`), the error flag generates both an NMI and a normal interrupt. See [RRC Registers](#rrc-registers) for details. See BLEP-004 for updates to this register's behavior in A1 steppings and beyond.
 
 ### Memory Size Configuration
 
